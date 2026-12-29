@@ -121,3 +121,48 @@ footer a { font: .72rem/1.5 var(--mono) }
   .photo { width: 84px; height: 84px }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .publication { transition: none } }
+
+
+/* Compact academic identity and a theme switch in the centered nav. */
+.nav-wrap { position: relative; }
+.theme-toggle { display: grid; place-items: center; flex: 0 0 2.1rem; width: 2.1rem; height: 2.1rem; padding: .44rem; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 50%; }
+.theme-toggle:hover { color: var(--accent-dark); border-color: var(--rule); background: var(--paper); }
+.theme-toggle svg { width: 1.2rem; height: 1.2rem; }
+.theme-moon { display: none; }
+[data-theme=dark] .theme-sun { display: none; }
+[data-theme=dark] .theme-moon { display: block; }
+.identity { margin-bottom: 1.35rem; }
+.identity h1 { margin: 0 0 .36rem; font: 600 clamp(1.85rem, 3.5vw, 2.25rem)/1.2 var(--serif); color: var(--ink); letter-spacing: -.015em; }
+.affiliation { margin: 0; color: var(--accent); font: 400 .98rem/1.5 var(--serif); }
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #1c1c1d;
+  --ink: #f0efee;
+  --text: #dddede;
+  --muted: #b4bfc1;
+  --rule: #42484a;
+  --accent: #9acbd0;
+  --accent-dark: #b3dce0;
+  --accent-soft: #517b7e;
+  --copper: #e4ae91;
+}
+[data-theme=dark] .header { background: rgba(28,28,29,.95); }
+[data-theme=dark] .section:nth-of-type(even) .section-head::before { background: #8b685d; }
+[data-theme=dark] .research-card:nth-child(2) { border-color: #8b685d; }
+[data-theme=dark] .research-card:nth-child(3) { border-color: #817493; }
+[data-theme=dark] .filters button { background: #252729; }
+[data-theme=dark] .filters button:hover { border-color: var(--accent); color: var(--accent-dark); }
+[data-theme=dark] .filters button[aria-pressed=true] { background: #293d40; border-color: #668e94; color: var(--accent-dark); }
+[data-theme=dark] .publication { background: #222425; box-shadow: none; }
+[data-theme=dark] .publication:hover { border-color: #64858a; box-shadow: 0 3px 10px rgba(0,0,0,.16); }
+[data-theme=dark] .photo { background: #293b3e; }
+[data-theme=dark] .paper-link:hover { background: #2b3c3e; border-color: #64858a; }
+[data-theme=dark] .education-timeline li:not(:last-child)::after { background: #638b90; }
+@media(max-width:700px) {
+  .header nav { min-width: 0; }
+  .theme-toggle { flex-basis: 2rem; width: 2rem; height: 2rem; }
+  .identity { margin-bottom: .9rem; }
+  .identity h1 { font-size: 1.85rem; }
+  .affiliation { font-size: .9rem; }
+}

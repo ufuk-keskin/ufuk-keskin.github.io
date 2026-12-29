@@ -16,3 +16,30 @@ for (const button of document.querySelectorAll('.read-more')) {
   button.hidden = false;
   button.addEventListener('click', () => setExpanded(button.getAttribute('aria-expanded') !== 'true'));
 }
+
+(() => {
+  const button = document.querySelector('.theme-toggle');
+  if (!button) return;
+  const root = document.documentElement;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let explicit = null;
+  try { explicit = localStorage.getItem('portfolio-theme'); } catch {}
+  const apply = (dark) => {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeColor.content = dark ? '#1c1c1d' : '#ffffff';
+    const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  };
+  apply(explicit === 'dark' || (explicit !== 'light' && system.matches));
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    explicit = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('portfolio-theme', explicit); } catch {}
+    apply(explicit === 'dark');
+  });
+  system.addEventListener('change', e => {
+    if (explicit !== 'light' && explicit !== 'dark') apply(e.matches);
+  });
+})();
