@@ -166,3 +166,20 @@ footer a { font: .72rem/1.5 var(--mono) }
   .identity h1 { font-size: 1.85rem; }
   .affiliation { font-size: .9rem; }
 }
+
+
+/* Native disclosure for language selection; flags remain visible on all platforms. */
+.language-picker { position: relative; align-self: center; color: var(--text); }
+.language-picker summary { display: flex; align-items: center; gap: .3rem; list-style: none; cursor: pointer; min-height: 2rem; padding: .25rem .2rem; border-radius: 4px; }
+.language-picker summary::-webkit-details-marker { display: none; }
+.language-picker summary::marker { content: ""; }
+.language-picker summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.language-picker summary:hover { color: var(--accent-dark); }
+.flag { width: 1.24rem; height: .82rem; display: inline-block; flex: 0 0 auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(110,115,120,.18); }
+.language-chevron { width: .7rem; height: .7rem; transition: transform .15s; }
+.language-picker[open] .language-chevron { transform: rotate(180deg); }
+.language-menu { position: absolute; z-index: 8; top: calc(100% + .35rem); right: 0; min-width: 8.5rem; padding: .3rem; border-radius: 6px; border: 1px solid var(--rule); background: var(--paper); box-shadow: 0 5px 18px rgba(0,0,0,.12); }
+.header nav .language-menu a { display: flex; align-items: center; gap: .55rem; padding: .45rem .55rem; border-radius: 4px; white-space: nowrap; font-family: var(--sans); font-size: .85rem; text-transform: none; text-decoration: none; }
+.header nav .language-menu a:hover, .header nav .language-menu a[aria-current=page] { background: var(--accent-soft); color: var(--ink); }
+@media(max-width:700px) { .header nav { column-gap: .75rem; } }
+@media(prefers-reduced-motion: reduce) { .language-chevron { transition: none } }
