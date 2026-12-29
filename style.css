@@ -3,3 +3,14 @@
 @media(max-width:850px){.hero{gap:30px;padding-top:64px;padding-bottom:58px;grid-template-columns:1.2fr .8fr}.header nav{gap:16px}.research-card{padding:18px}.portrait figcaption{flex-direction:column;gap:0}.section{padding-top:48px;padding-bottom:48px}.contact{margin:0 28px 40px}.contact-links{min-width:230px}}
 @media(max-width:620px){html{scroll-padding-top:116px}.header .nav-wrap{min-height:0;padding:12px 18px;display:block}.wordmark{margin-bottom:9px}.mark{width:30px;height:30px}.header nav{justify-content:space-between;gap:8px;font-size:.88rem}.hero{display:flex;flex-direction:column;align-items:stretch;padding:43px 20px 42px;gap:30px}.hero h1{font-size:4.5rem}.hero h1 br{display:none}.hero .role{margin-top:17px}.hero .intro{font-size:1.02rem}.portrait{width:min(100%,310px);align-self:center}.portrait figcaption{flex-direction:row;font-size:.78rem}.section{padding:40px 20px}.research-list{grid-template-columns:1fr;gap:10px}.research-card{padding:20px}.research-card svg{height:56px}.desktop{display:none}.pub-head{display:block}.pub-head .muted{margin-top:10px}.pub-head .muted br{display:none}.publication,.timeline-row{display:block}.pub-meta{flex-direction:row;align-items:center;margin:0 0 12px}.publication h3{font-size:1.14rem}.timeline-row .date{display:block;margin-bottom:5px}.contact{margin:0 20px 32px;padding:28px 22px;display:block}.contact-links{display:flex;flex-wrap:wrap;margin-top:24px;min-width:0}.contact-links a{flex:1 0 auto}footer{padding:0 20px 24px;display:block}footer>*{display:block;margin-bottom:5px}}@media(max-width:380px){.hero h1{font-size:3.8rem}.header nav{font-size:.8rem}.button{width:100%}.portrait figcaption{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Compact profile header */
+.hero{grid-template-columns:minmax(0,1fr) minmax(200px,235px);gap:60px;padding-top:54px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.55rem,5vw,3.65rem);line-height:1.07;letter-spacing:-.045em}
+.role{margin-top:17px}
+.portrait{width:100%;max-width:235px;justify-self:center}
+.photo{width:200px;max-width:100%;aspect-ratio:1;border-radius:50%;margin:0 auto;background:#131216}
+.photo img{object-position:center center}
+.portrait figcaption{display:flex;flex-direction:column;text-align:center;gap:0;padding-top:12px}
+@media(max-width:850px){.hero{gap:30px;grid-template-columns:minmax(0,1fr) 200px}.photo{width:180px}}
+@media(max-width:620px){.hero{padding-top:36px;padding-bottom:36px;gap:22px}.hero h1{font-size:clamp(2.35rem,9vw,3rem)}.portrait{width:min(100%,200px)}.photo{width:148px}.portrait figcaption{font-size:.78rem}.hero .role{margin-top:13px}.hero .intro{margin-bottom:20px}}
