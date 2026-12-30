@@ -45,15 +45,16 @@ try {
   const text=document.createElement('div'); text.className='textLayer'; sheet.append(text);
   try { await new pdfjs.TextLayer({textContentSource:page.streamTextContent(),container:text,viewport}).render(); } catch (err) { console.warn('PDF text layer:',err); }
   const links=document.createElement('div'); links.className='cv-links'; sheet.append(links);
-  for(const a of await page.getAnnotations({intent:'display'})) {
+  try { for(const a of await page.getAnnotations({intent:'display'})) {
    if(!a.url || !a.rect) continue;
    let url;try{url=new URL(a.url);}catch{continue;}
    if(!['https:','http:','mailto:'].includes(url.protocol))continue;
-   const [x1,y1,x2,y2]=viewport.convertToViewportRectangle(a.rect);
+   const [x1,y1]=viewport.convertToViewportPoint(a.rect[0],a.rect[1]);
+   const [x2,y2]=viewport.convertToViewportPoint(a.rect[2],a.rect[3]);
    const link=document.createElement('a'); link.href=url.href; link.target='_blank'; link.rel='noopener noreferrer'; link.setAttribute('aria-label',url.href); link.title=url.href;
    Object.assign(link.style,{left:Math.min(x1,x2)+'px',top:Math.min(y1,y2)+'px',width:Math.abs(x2-x1)+'px',height:Math.abs(y2-y1)+'px'});
    links.append(link);
-  }
+  } } catch(err) { console.warn('PDF links:',err); }
  }
  $('status').hidden=true; resize();
 } catch(err) { console.error(err); $('status').textContent=strings.failed; }
